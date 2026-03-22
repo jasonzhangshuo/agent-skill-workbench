@@ -1,0 +1,3 @@
+This is a placeholder eval input for demo-skill.
+
+Replace this file with a representative smoke-test input for the skill.

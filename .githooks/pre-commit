@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "python3 is required for skill lint." >&2
+  exit 1
+fi
+
+python3 "./scripts/skill_lint.py" --changed

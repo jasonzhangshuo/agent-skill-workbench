@@ -1,0 +1,5 @@
+[project]
+name = "agent-skill-workbench"
+version = "0.1.0"
+description = "Author, lint, evaluate, and ship agent skills."
+requires-python = ">=3.11"

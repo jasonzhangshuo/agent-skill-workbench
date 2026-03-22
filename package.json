@@ -1,0 +1,16 @@
+{
+  "name": "agent-skill-workbench",
+  "version": "0.1.0",
+  "description": "Author, lint, evaluate, and ship agent skills.",
+  "license": "MIT",
+  "scripts": {
+    "init:skill": "python3 ./scripts/skill_init.py",
+    "check:skills": "python3 ./scripts/skill_lint.py --all",
+    "check:skills:changed": "python3 ./scripts/skill_lint.py --changed",
+    "check:skills:validate": "python3 ./scripts/skill_validate.py --all",
+    "check:skills:validate:changed": "python3 ./scripts/skill_validate.py --changed",
+    "check:skills:eval": "python3 ./scripts/skill_eval.py --all",
+    "check:skills:eval:changed": "python3 ./scripts/skill_eval.py --changed",
+    "test:skills-quality": "python3 -m unittest tests.test_skills_quality_gate"
+  }
+}

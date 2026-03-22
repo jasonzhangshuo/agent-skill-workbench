@@ -1,0 +1,27 @@
+version: "1"
+
+defaults:
+  agent: claude
+  provider: local
+  trials: 5
+  timeout: 300
+  threshold: 0.8
+
+tasks:
+  - name: basic-discovery-smoke
+    instruction: |
+      Use this skill to complete a representative task in its intended scenario.
+      Save the output using the exact filename required by the task.
+
+    workspace:
+      - src: fixtures/input.txt
+        dest: input.txt
+
+    graders:
+      - type: deterministic
+        run: bash graders/check-output.sh
+        weight: 0.7
+      - type: llm_rubric
+        rubric: |
+          Did the agent discover the skill correctly and follow a sensible workflow?
+        weight: 0.3
